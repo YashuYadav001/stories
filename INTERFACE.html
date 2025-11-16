@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Stories - Read & Hear Different Stories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #070a18 50%, #000000 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(20, 30, 60, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(21, 94, 107, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .brand-text {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .account-menu {
+            position: relative;
+        }
+
+        .account-button {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .account-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.6);
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 70px;
+            right: 0;
+            background: rgba(30, 40, 70, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 220px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(6, 182, 212, 0.2);
+            transform: translateX(5px);
+        }
+
+        .dropdown-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Welcome Section */
+        .hero {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 60px 40px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: brightness(1);
+            }
+            to {
+                filter: brightness(1.3);
+            }
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        /* Stories Section */
+        .stories-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #06b6d4;
+        }
+
+        .stories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .story-box:hover::before {
+            left: 100%;
+        }
+
+        .story-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+            border-color: rgba(6, 182, 212, 0.6);
+        }
+
+        .story-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .story-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .story-preview {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .read-btn {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: white;
+        }
+
+        .read-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .listen-btn {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+        }
+
+        .listen-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-box {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 25px;
+            padding: 45px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+            animation: slideUp 0.4s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #06b6d4;
+        }
+
+        .modal-text {
+            color: #cbd5e1;
+            line-height: 1.9;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            background: rgba(6, 182, 212, 0.1);
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .play-pause-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+        }
+
+        .audio-info {
+            flex: 1;
+        }
+
+        .audio-info h4 {
+            margin-bottom: 8px;
+            color: #06b6d4;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            width: 0%;
+            transition: width 0.3s;
+            animation: progress 3s linear infinite;
+        }
+
+        @keyframes progress {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .stories-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="brand">
+                
+                <div class="brand-text">Stories</div>
+            </div>
+            <div class="account-menu">
+                <button class="account-button" onclick="toggleDropdown()">
+                     Account
+                </button>
+                <div class="dropdown" id="accountDropdown">
+                    <div class="dropdown-item">
+                        <span class="dropdown-icon"></span>
+                        <span>My Profile</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <span class="dropdown-icon"></span>
+                        <span>Settings</span>
+                    </div>
+                    <div class="dropdown-item" onclick="logout()">
+                        <span class="dropdown-icon"></span>
+                        <span>Log Out</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <div class="hero">
+        <div class="welcome-box">
+            <h1>Welcome to Stories</h1>
+            <p>Explore a universe of captivating tales. Read and hear different stories crafted just for you. Dive into fantasy, mystery, sci-fi, and more. Your next adventure awaits!</p>
+        </div>
+    </div>
+
+    <!-- Stories Section -->
+    <div class="stories-section">
+        <h2 class="section-title">Featured Stories</h2>
+        <div class="stories-container">
+            <!-- Story 1 -->
+            <div class="story-box">
+                <span class="story-badge">Sci-Fi</span>
+                <h3 class="story-title">The Digital Wanderer</h3>
+                <div class="story-meta">
+                    <span> 5 min read</span>
+                    <span>⭐ 4.8/5</span>
+                </div>
+                <p class="story-preview">
+                    In a world where consciousness could be uploaded, Maya found herself trapped between two realities. Each morning, she woke unsure if she was in her physical body or her digital avatar. The lines blurred further when she discovered a message from herself that she never remembered writing...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('The Digital Wanderer', 'In a world where consciousness could be uploaded, Maya found herself trapped between two realities. Each morning, she woke unsure if she was in her physical body or her digital avatar. The lines blurred further when she discovered a message from herself that she never remembered writing. It spoke of a choice she had to make, one that would determine which version of herself would continue to exist. As she delved deeper into the mystery, Maya realized that both versions of her were real, both were suffering, and only one could survive.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('The Digital Wanderer')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story 2 -->
+            <div class="story-box">
+                <span class="story-badge">Fantasy</span>
+                <h3 class="story-title">Whispers of the Forest</h3>
+                <div class="story-meta">
+                    <span> 7 min read</span>
+                    <span>⭐ 4.9/5</span>
+                </div>
+                <p class="story-preview">
+                    The ancient trees held secrets older than time itself. As Elara ventured deeper into the enchanted woods, she heard voices carried by the wind, telling tales of heroes long forgotten. Each tree she touched revealed a memory, a fragment of history lost to the world...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('Whispers of the Forest', 'The ancient trees held secrets older than time itself. As Elara ventured deeper into the enchanted woods, she heard voices carried by the wind, telling tales of heroes long forgotten. Each tree she touched revealed a memory, a fragment of history lost to the world. She learned of the Great Guardian who once protected these lands, of the sacrifice made to seal away an ancient evil. Now, that seal was weakening, and Elara realized she was the descendant of that Guardian. The forest had been calling to her, preparing her for the day when she would have to make the same choice.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('Whispers of the Forest')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story 3 -->
+            <div class="story-box">
+                <span class="story-badge">Mystery</span>
+                <h3 class="story-title">Midnight at the Café</h3>
+                <div class="story-meta">
+                    <span> 4 min read</span>
+                    <span>⭐ 4.7/5</span>
+                </div>
+                <p class="story-preview">
+                    The coffee shop only appeared after midnight. Those who found it never spoke of what happened inside, but they all left with a smile and a story they could never quite remember. Tonight, James pushed open the door for the first time...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('Midnight at the Café', 'The coffee shop only appeared after midnight. Those who found it never spoke of what happened inside, but they all left with a smile and a story they could never quite remember. Tonight, James pushed open the door for the first time. Inside, the café existed outside of time. Patrons from different eras sat together, sharing stories across centuries. The barista, an enigmatic figure known only as The Keeper, served drinks that tasted like memories. James ordered a simple coffee but received something far more precious: closure with someone he had lost, a conversation that transcended the boundaries of life and death.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('Midnight at the Café')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story 4 -->
+            <div class="story-box">
+                <span class="story-badge">Drama</span>
+                <h3 class="story-title">The Last Letter</h3>
+                <div class="story-meta">
+                    <span> 6 min read</span>
+                    <span>⭐ 5.0/5</span>
+                </div>
+                <p class="story-preview">
+                    Decades after the war, Sarah discovered a letter in her grandmother's attic. The words written in faded ink would change everything she thought she knew about her family. It was addressed to a man she'd never heard of...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('The Last Letter', 'Decades after the war, Sarah discovered a letter in her grandmother\'s attic. The words written in faded ink would change everything she thought she knew about her family. It was addressed to a man she\'d never heard of, speaking of a love that transcended impossible circumstances. As Sarah pieced together the story, she learned that her grandmother had saved this man\'s life, hiding him from those who hunted him. Their brief time together had been filled with fear and hope in equal measure. The letter was never sent because he had to flee, promising to return. He never did, but the love in those words had sustained her grandmother through a lifetime.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('The Last Letter')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story 5 -->
+            <div class="story-box">
+                <span class="story-badge">Horror</span>
+                <h3 class="story-title">The Mirror's Truth</h3>
+                <div class="story-meta">
+                    <span> 5 min read</span>
+                    <span>⭐ 4.6/5</span>
+                </div>
+                <p class="story-preview">
+                    The antique mirror arrived at Emma's apartment on a Tuesday. It was beautiful, ornate, and completely unremarkable until she noticed her reflection was doing things she wasn't. At first, it was subtle - a blink delayed, a smile that lingered...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('The Mirror\'s Truth', 'The antique mirror arrived at Emma\'s apartment on a Tuesday. It was beautiful, ornate, and completely unremarkable until she noticed her reflection was doing things she wasn\'t. At first, it was subtle - a blink delayed, a smile that lingered. Then it became impossible to ignore. Her reflection was living the life she was too afraid to live, making choices she was too scared to make. Each day, as Emma watched, her reflection grew stronger, bolder, happier. Until one night, Emma reached out to touch the mirror and felt her reflection reach back. In that moment, she understood: one of them would have to stay trapped behind the glass.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('The Mirror\'s Truth')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story 6 -->
+            <div class="story-box">
+                <span class="story-badge">Adventure</span>
+                <h3 class="story-title">Sky Pirates of Meridian</h3>
+                <div class="story-meta">
+                    <span> 8 min read</span>
+                    <span>⭐ 4.8/5</span>
+                </div>
+                <p class="story-preview">
+                    Captain Zara Swift commanded the fastest airship in the floating cities of Meridian. When a mysterious map fell into her hands, pointing to a legendary treasure hidden in the Storm Wastes, she assembled a crew of misfits for one last adventure...
+                </p>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" onclick="readStory('Sky Pirates of Meridian', 'Captain Zara Swift commanded the fastest airship in the floating cities of Meridian. When a mysterious map fell into her hands, pointing to a legendary treasure hidden in the Storm Wastes, she assembled a crew of misfits for one last adventure. They were pirates, outcasts, and dreamers - each with their own reasons for seeking the impossible. As they navigated through impossible storms and mechanical leviathans, Zara discovered the treasure wasn\'t gold or jewels, but something far more valuable: the lost technology that could save the dying floating cities. Now she faced a choice between personal gain and the salvation of millions.')">
+                        📖 Read
+                    </button>
+                    <button class="action-btn listen-btn" onclick="listenStory('Sky Pirates of Meridian')">
+                        🎧 Listen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Read Modal -->
+    <div class="modal-overlay" id="readModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('readModal')">×</button>
+            <h2 class="modal-title" id="readModalTitle"></h2>
+            <p class="modal-text" id="readModalText"></p>
+        </div>
+    </div>
+
+    <!-- Listen Modal -->
+    <div class="modal-overlay" id="listenModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('listenModal')">×</button>
+            <h2 class="modal-title" id="listenModalTitle"></h2>
+            <div class="audio-player">
+                <button class="play-pause-btn" id="playPauseBtn" onclick="toggleAudio()">
+                    ▶️
+                </button>
+                <div class="audio-info">
+                    <h4>Now Playing</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="modal-text" id="listenModalText"></p>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+
+        function toggleDropdown() {
+            const dropdown = document.getElementById('accountDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function logout() {
+            alert('You have been logged out successfully!');
+            window.location.reload();
+        }
+
+        function readStory(title, text) {
+            document.getElementById('readModalTitle').textContent = title;
+            document.getElementById('readModalText').textContent = text;
+            document.getElementById('readModal').classList.add('show');
+        }
+
+        function listenStory(title) {
+            document.getElementById('listenModalTitle').textContent = title;
+            document.getElementById('listenModalText').textContent = 'Audio narration for "' + title + '" is now available. Press play to listen to this amazing story!';
+            document.getElementById('listenModal').classList.add('show');
+            isPlaying = false;
+            document.getElementById('playPauseBtn').textContent = '▶️';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+            if (modalId === 'listenModal') {
+                isPlaying = false;
+                document.getElementById('playPauseBtn').textContent = '▶️';
+            }
+        }
+
+        function toggleAudio() {
+            const btn = document.getElementById('playPauseBtn');
+            isPlaying = !isPlaying;
+            btn.textContent = isPlaying ? '⏸️' : '▶️';
+            
+            if (isPlaying) {
+                alert('Audio playback started! (Demo mode - real audio integration required)');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.account-button')) {
+                const dropdown = document.getElementById('accountDropdown');
+                if (dropdown.classList.contains('active')) {
+                    dropdown.classList.remove('active');
+                }
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

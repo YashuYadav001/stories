@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Meta Stories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a2456 50%, #0a0e27 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(20, 30, 60, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(6, 182, 212, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .brand-text {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background: rgba(6, 182, 212, 0.2);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Profile Container */
+        .profile-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .avatar-section {
+            position: relative;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            border: 4px solid rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(6, 182, 212, 0.6);
+        }
+
+        .edit-avatar-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .edit-avatar-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-email {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #06b6d4;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .edit-profile-btn {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .edit-profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            padding: 15px 30px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-color: transparent;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Reading History */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .history-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            transition: all 0.3s;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .history-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .history-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .history-date {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .progress-section {
+            margin-top: 15px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            transition: width 0.5s;
+        }
+
+        /* Favorites */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .favorite-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .favorite-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+        }
+
+        /* Settings */
+        .settings-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .setting-group {
+            margin-bottom: 30px;
+        }
+
+        .setting-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #06b6d4;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #06b6d4;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .toggle-label {
+            font-size: 16px;
+        }
+
+        .toggle-switch {
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+        }
+
+        .toggle-slider {
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 32px;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.unlocked {
+            border-color: rgba(251, 191, 36, 0.5);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            filter: grayscale(100%);
+        }
+
+        .achievement-card.unlocked .achievement-icon {
+            filter: grayscale(0%);
+        }
+
+        .achievement-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .achievement-desc {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .tabs-container {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .tab-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="brand" onclick="goHome()">
+                <div class="brand-icon">📖</div>
+                <div class="brand-text">Stories</div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="goHome()">Home</a>
+                <a href="#" class="nav-link">Explore</a>
+                <button class="logout-btn" onclick="logout()">🚪 Log Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="avatar-section">
+                <div class="avatar" onclick="changeAvatar()">
+                    👤
+                </div>
+                <button class="edit-avatar-btn" onclick="changeAvatar()">✏️</button>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="userName">STREX</h1>
+                <p class="profile-email" id="userEmail">strex@stories.com</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Stories Read</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Favorites</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Hours Listened</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" onclick="switchTab('settings')">✏️ Edit Profile</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('history')">📚 Reading History</button>
+            <button class="tab-btn" onclick="switchTab('favorites')">❤️ Favorites</button>
+            <button class="tab-btn" onclick="switchTab('achievements')">🏆 Achievements</button>
+            <button class="tab-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+        </div>
+
+        <!-- Reading History Section -->
+        <div class="content-section active" id="history">
+            <div class="history-grid">
+                <div class="history-card">
+                    <span class="history-badge">Sci-Fi</span>
+                    <h3 class="history-title">The Digital Wanderer</h3>
+                    <p class="history-date">📅 Read on Nov 10, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <span class="history-badge">Fantasy</span>
+                    <h3 class="history-title">Whispers of the Forest</h3>
+                    <p class="history-date">📅 Read on Nov 9, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <span class="history-badge">Mystery</span>
+                    <h3 class="history-title">Midnight at the Café</h3>
+                    <p class="history-date">📅 Read on Nov 8, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <span class="history-badge">Drama</span>
+                    <h3 class="history-title">The Last Letter</h3>
+                    <p class="history-date">📅 Read on Nov 7, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>50%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <span class="history-badge">Horror</span>
+                    <h3 class="history-title">The Mirror's Truth</h3>
+                    <p class="history-date">📅 Read on Nov 6, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <span class="history-badge">Adventure</span>
+                    <h3 class="history-title">Sky Pirates of Meridian</h3>
+                    <p class="history-date">📅 Read on Nov 5, 2025</p>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>30%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div class="content-section" id="favorites">
+            <div class="favorites-grid">
+                <div class="favorite-card">
+                    <span class="favorite-icon">❤️</span>
+                    <span class="history-badge">Sci-Fi</span>
+                    <h3 class="history-title">The Digital Wanderer</h3>
+                    <p class="history-date">Amazing story about consciousness and reality!</p>
+                </div>
+
+                <div class="favorite-card">
+                    <span class="favorite-icon">❤️</span>
+                    <span class="history-badge">Mystery</span>
+                    <h3 class="history-title">Midnight at the Café</h3>
+                    <p class="history-date">A beautiful tale that transcends time.</p>
+                </div>
+
+                <div class="favorite-card">
+                    <span class="favorite-icon">❤️</span>
+                    <span class="history-badge">Fantasy</span>
+                    <h3 class="history-title">Whispers of the Forest</h3>
+                    <p class="history-date">Enchanting and full of ancient magic.</p>
+                </div>
+
+                <div class="favorite-card">
+                    <span class="favorite-icon">❤️</span>
+                    <span class="history-badge">Drama</span>
+                    <h3 class="history-title">The Last Letter</h3>
+                    <p class="history-date">Heartbreaking and beautifully written.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="content-section" id="achievements">
+            <div class="achievements-grid">
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-name">First Story</div>
+                    <div class="achievement-desc">Read your first story</div>
+                </div>
+
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">📚</div>
+                    <div class="achievement-name">Bookworm</div>
+                    <div class="achievement-desc">Read 10 stories</div>
+                </div>
+
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🎧</div>
+                    <div class="achievement-name">Audio Enthusiast</div>
+                    <div class="achievement-desc">Listen to 5 stories</div>
+                </div>
+
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">❤️</div>
+                    <div class="achievement-name">Favorite Collector</div>
+                    <div class="achievement-desc">Add 10 favorites</div>
+                </div>
+
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🌟</div>
+                    <div class="achievement-name">Night Owl</div>
+                    <div class="achievement-desc">Read past midnight</div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-name">Week Streak</div>
+                    <div class="achievement-desc">Read every day for a week</div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">📖</div>
+                    <div class="achievement-name">Scholar</div>
+                    <div class="achievement-desc">Read 50 stories</div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">👑</div>
+                    <div class="achievement-name">Story Master</div>
+                    <div class="achievement-desc">Complete all genres</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="content-section" id="settings">
+            <div class="settings-container">
+                <div class="setting-group">
+                    <h3 class="setting-title">👤 Personal Information</h3>
+                    <div class="input-group">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" class="input-field" id="nameInput" value="STREX" placeholder="Enter your name">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" class="input-field" id="emailInput" value="strex@metastories.com" placeholder="Enter your email">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Bio</label>
+                        <input type="text" class="input-field" id="bioInput" value="Motion designer & story enthusiast" placeholder="Tell us about yourself">
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 class="setting-title">🔔 Notifications</h3>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Email Notifications</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">New Story Alerts</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Reading Reminders</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 class="setting-title">🎨 Preferences</h3>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Auto-play Audio</span>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Show Reading Progress</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Dark Mode</span>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="save-btn" onclick="saveSettings()">💾 Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        function switchTab(tabName) {
+            // Remove active class from all tabs and sections
+            const tabs = document.querySelectorAll('.tab-btn');
+            const sections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding section
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Toggle Switch
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Change Avatar
+        function changeAvatar() {
+            const emojis = ['👤', '😊', '🎭', '🦸', '🧙', '👨‍💻', '👩‍🎨', '🦊', '🐱', '🐼', '🦁', '🐯', '🐸', '🦉', '🌟', '⭐', '💫', '🔮', '🎨', '📚'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            document.querySelector('.avatar').textContent = randomEmoji;
+        }
+
+        // Save Settings
+        function saveSettings() {
+            const name = document.getElementById('nameInput').value;
+            const email = document.getElementById('emailInput').value;
+            
+            // Update profile header
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userEmail').textContent = email;
+            
+            // Show success message
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Saved Successfully!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        }
+
+        // Go to Home
+        function goHome() {
+            alert('Redirecting to home page...');
+            // In a real app, this would navigate to the home page
+            // window.location.href = '/home';
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to log out?')) {
+                alert('Logging out...');
+                // In a real app, this would clear session and redirect
+                // window.location.href = '/login';
+            }
+        }
+
+        // Add click handlers for story cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const historyCards = document.querySelectorAll('.history-card');
+            historyCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.history-title').textContent;
+                    alert(`Opening: ${title}`);
+                });
+            });
+
+            const favoriteCards = document.querySelectorAll('.favorite-card');
+            favoriteCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.history-title').textContent;
+                    alert(`Opening favorite: ${title}`);
+                });
+            });
+
+            // Add animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.history-card, .favorite-card, .achievement-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+       
